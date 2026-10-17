@@ -3,16 +3,16 @@ from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import QDialog, QDialogButtonBox
 
 from utils.enums.image_transformation_operation import ImageTransformationOperation
-from view.rgb_transformation_dialog_ui import Ui_RgbTransformationDialog
+from view.pyqt_generated.rgb_transformation_dialog_ui import Ui_RgbTransformationDialog
 
 
 class RgbTransformationDialog(QDialog, Ui_RgbTransformationDialog):
     def __init__(self, presenter, parent=None):
         super().__init__(parent)
         self.setupUi(self)
-        self.brightnessPickerWidget = uic.loadUi("view/brightness_picker_widget.ui")
-        self.rgbColorPickerWidget = uic.loadUi("view/rgb_color_picker_widget.ui")
-        self.imagePreviewWidget = uic.loadUi("view/image_preview_widget.ui")
+        self.brightnessPickerWidget = uic.loadUi("view/pyqt_views/brightness_picker_widget.ui")
+        self.rgbColorPickerWidget = uic.loadUi("view/pyqt_views/rgb_color_picker_widget.ui")
+        self.imagePreviewWidget = uic.loadUi("view/pyqt_views/image_preview_widget.ui")
         self.imageFrame.layout().addWidget(self.imagePreviewWidget)
         self.current_image = None
 

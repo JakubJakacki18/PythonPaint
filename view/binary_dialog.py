@@ -6,7 +6,7 @@ from PyQt6.QtWidgets import QDialog, QDialogButtonBox
 import io
 
 from utils.enums.binary_operation import BinaryOperation
-from view.binary_dialog_ui import Ui_BinaryDialog
+from view.pyqt_generated.binary_dialog_ui import Ui_BinaryDialog
 
 
 class BinaryDialog(QDialog, Ui_BinaryDialog):

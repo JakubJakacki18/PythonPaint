@@ -1,6 +1,6 @@
 from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import QDialog
-from view.color_window_ui import Ui_ColorWindow
+from view.pyqt_generated.color_window_ui import Ui_ColorWindow
 from view.cone_gl_widget import ConeGlWidget
 from view.cube_gl_widget import CubeGlWidget
 

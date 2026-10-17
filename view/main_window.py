@@ -5,7 +5,7 @@ from PyQt6 import QtWidgets, QtGui, uic
 from PyQt6.QtGui import QImage
 
 from utils.enums.tools import Tools
-from view.main_window_ui import Ui_MainWindow
+from view.pyqt_generated.main_window_ui import Ui_MainWindow
 
 
 class View(QtWidgets.QMainWindow, Ui_MainWindow):
@@ -15,8 +15,8 @@ class View(QtWidgets.QMainWindow, Ui_MainWindow):
         self.presenter = presenter
         self.canvasPlaceholder.presenter = presenter
 
-        self.drawPanel = uic.loadUi("view/draw_panel_main_window.ui")
-        self.selectPanel = uic.loadUi("view/select_panel_main_window.ui")
+        self.drawPanel = uic.loadUi("view/pyqt_views/draw_panel_main_window.ui")
+        self.selectPanel = uic.loadUi("view/pyqt_views/select_panel_main_window.ui")
         self.currentPanel = None
 
         self.action_that_requires_image = (

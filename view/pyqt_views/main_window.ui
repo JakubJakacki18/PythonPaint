@@ -87,6 +87,13 @@
             </property>
            </widget>
           </item>
+          <item>
+           <widget class="QPushButton" name="fillButton">
+            <property name="text">
+             <string>Wypełnij</string>
+            </property>
+           </widget>
+          </item>
          </layout>
         </widget>
        </item>
@@ -156,17 +163,36 @@
         </widget>
        </item>
        <item>
-        <spacer name="horizontalSpacer">
-         <property name="orientation">
-          <enum>Qt::Orientation::Horizontal</enum>
+        <widget class="QWidget" name="colorOptionsWidget" native="true">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
          </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>712</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
+         <layout class="QHBoxLayout" name="horizontalLayout_5">
+          <item>
+           <widget class="QLabel" name="colorFillTolerationValueLabel">
+            <property name="text">
+             <string>Tolerancja:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="colorFillTolerationValueSpinBox"/>
+          </item>
+          <item>
+           <widget class="QLabel" name="colorFillPixelCountLabel">
+            <property name="text">
+             <string>Liczba pikseli:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="colorFillPixelCountSpinBox"/>
+          </item>
+         </layout>
+        </widget>
        </item>
       </layout>
      </widget>
@@ -179,7 +205,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>30</height>
+     <height>23</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">

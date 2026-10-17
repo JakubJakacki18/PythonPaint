@@ -11,7 +11,7 @@ from PyQt6.QtWidgets import (
 )
 
 from utils.enums.morph_operation import MorphOperation
-from view.morph_dialog_ui import Ui_MorphDialog
+from view.pyqt_generated.morph_dialog_ui import Ui_MorphDialog
 
 
 class MorphDialog(QDialog, Ui_MorphDialog):
@@ -19,7 +19,7 @@ class MorphDialog(QDialog, Ui_MorphDialog):
         super().__init__(parent)
         self.setupUi(self)
         self.presenter = presenter
-        self.imagePreviewWidget = uic.loadUi("view/image_preview_widget.ui")
+        self.imagePreviewWidget = uic.loadUi("view/pyqt_views/image_preview_widget.ui")
         self.imageFrame.layout().addWidget(self.imagePreviewWidget)
         self.current_image = None
         self.current_operation = MorphOperation.DILATION

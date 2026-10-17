@@ -1,4 +1,4 @@
-# Form implementation generated from reading ui file 'pixel_analysis_dialog.ui'
+# Form implementation generated from reading ui file 'view/pyqt_views/pixel_analysis_dialog.ui'
 #
 # Created by: PyQt6 UI code generator 6.10.1
 #
@@ -173,13 +173,3 @@ class Ui_PixelAnalysisDialog(object):
         self.biggestAreaLabel.setText(_translate("PixelAnalysisDialog", "Najw. obszar: "))
         self.globalLabel.setText(_translate("PixelAnalysisDialog", "Globalnie:"))
 from superqt import QRangeSlider
-
-
-if __name__ == "__main__":
-    import sys
-    app = QtWidgets.QApplication(sys.argv)
-    PixelAnalysisDialog = QtWidgets.QDialog()
-    ui = Ui_PixelAnalysisDialog()
-    ui.setupUi(PixelAnalysisDialog)
-    PixelAnalysisDialog.show()
-    sys.exit(app.exec())

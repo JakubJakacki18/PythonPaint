@@ -6,7 +6,7 @@ from PyQt6.QtWidgets import QDialog, QDialogButtonBox
 from matplotlib import pyplot as plt
 
 from utils.enums.color_channel import ColorChannel
-from view.histogram_dialog_ui import Ui_HistogramDialog
+from view.pyqt_generated.histogram_dialog_ui import Ui_HistogramDialog
 
 
 class HistogramDialog(QDialog, Ui_HistogramDialog):

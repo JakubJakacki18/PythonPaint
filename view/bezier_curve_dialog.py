@@ -5,7 +5,7 @@ from PyQt6.QtWidgets import QDialog, QLabel, QSpinBox, QWidget, QGridLayout, QVB
 
 from model.point import Point
 from utils.enums.advanced_tools import AdvancedTools
-from view.bezier_curve_dialog_ui import Ui_BezierCurveDialog
+from view.pyqt_generated.bezier_curve_dialog_ui import Ui_BezierCurveDialog
 
 
 class BezierCurveDialog(QDialog, Ui_BezierCurveDialog):

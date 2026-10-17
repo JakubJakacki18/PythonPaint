@@ -4,7 +4,7 @@ from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import QDialog, QSizePolicy
 
-from view.pixel_analysis_dialog_ui import Ui_PixelAnalysisDialog
+from view.pyqt_generated.pixel_analysis_dialog_ui import Ui_PixelAnalysisDialog
 
 
 class PixelAnalysisDialog(QDialog, Ui_PixelAnalysisDialog):

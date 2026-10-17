@@ -11,7 +11,7 @@ from PyQt6.QtWidgets import (
 )
 
 from utils.enums.image_filter_operation import ImageFilterOperation
-from view.filter_dialog_ui import Ui_FilterDialog
+from view.pyqt_generated.filter_dialog_ui import Ui_FilterDialog
 
 
 class FilterDialog(QDialog, Ui_FilterDialog):
@@ -19,7 +19,7 @@ class FilterDialog(QDialog, Ui_FilterDialog):
         super().__init__(parent)
         self.setupUi(self)
         self.presenter = presenter
-        self.imagePreviewWidget = uic.loadUi("view/image_preview_widget.ui")
+        self.imagePreviewWidget = uic.loadUi("view/pyqt_views/image_preview_widget.ui")
         self.imageFrame.layout().addWidget(self.imagePreviewWidget)
         self.current_image = None
 
