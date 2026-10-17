@@ -1,6 +1,7 @@
 from PyQt6.QtCore import Qt, QPointF, QRectF, QPoint
 from PyQt6.QtGui import QPen, QColor, QPainter, QPolygonF, QPainterPath, QFont
 
+from model.colorfill import ColorFill
 from model.ellipse import Ellipse
 from model.free_draw import FreeDraw
 from model.image import Image
@@ -87,3 +88,15 @@ class ShapeRenderer:
     @staticmethod
     def draw_image(painter: QPainter, pen:Pen, image:Image):
         painter.drawImage(QPoint(int(image.p1.x), int(image.p1.y)),image.image)
+
+    @staticmethod
+    def fill_color(painter: QPainter,pen : Pen, color_fill: ColorFill):
+        picked_color = painter.get
+        if color_fill.is_global:
+
+
+
+
+
+        pass
+

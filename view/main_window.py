@@ -45,6 +45,7 @@ class View(QtWidgets.QMainWindow, Ui_MainWindow):
             lambda: presenter.set_tool(Tools.MOVE)
         )
         self.textButton.clicked.connect(lambda: self.toggle_text_button())
+        self.fillButton.clicked.connect(lambda: self.toggle_fill_button())
 
         self.drawPanel.freeDrawButton.clicked.connect(
             lambda: presenter.set_tool(Tools.FREE_DRAW)
@@ -193,3 +194,6 @@ class View(QtWidgets.QMainWindow, Ui_MainWindow):
     def toggle_photo_edit_options_enabled(self, is_enabled: bool):
         for action_button in self.action_that_requires_image:
             action_button.setEnabled(is_enabled)
+
+    def toggle_fill_button(self):
+        self.colorOptionsWidget.setEnabled(not self.colorOptionsWidget.isEnabled())

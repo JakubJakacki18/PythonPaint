@@ -289,3 +289,5 @@ class Presenter:
         image = Image(self.current_pen, Point(0, 0), None, image)
         self.model.add_shape(image)
         self.view.refresh()
+
+    def fill(self):
