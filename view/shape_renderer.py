@@ -1,5 +1,7 @@
+from collections import deque
+
 from PyQt6.QtCore import Qt, QPointF, QRectF, QPoint
-from PyQt6.QtGui import QPen, QColor, QPainter, QPolygonF, QPainterPath, QFont
+from PyQt6.QtGui import QPen, QColor, QPainter, QPolygonF, QPainterPath, QFont, QImage
 
 from model.colorfill import ColorFill
 from model.ellipse import Ellipse
@@ -90,13 +92,53 @@ class ShapeRenderer:
         painter.drawImage(QPoint(int(image.p1.x), int(image.p1.y)),image.image)
 
     @staticmethod
-    def fill_color(painter: QPainter,pen : Pen, color_fill: ColorFill):
-        picked_color = painter.get
-        if color_fill.is_global:
+    def fill_color(painter: QPainter, pen, color_fill: ColorFill):
+        image = painter.device()
 
+        if not isinstance(image, QImage):
+            raise TypeError("QPainter musi rysować bezpośrednio na QImage.")
 
+        q_color = QColor(*pen.color)
+        x, y = pen.x, pen.y
 
+        if not (0 <= x < image.width() and 0 <= y < image.height()):
+            return
 
+        background_color = image.pixelColor(x, y)
 
-        pass
+        if q_color == background_color:
+            return
 
+        if pen.options.get("is_global"):
+            # Zamień wszystkie piksele o kolorze tła.
+            for py in range(image.height()):
+                for px in range(image.width()):
+                    if image.pixelColor(px, py) == background_color:
+                        image.setPixelColor(px, py, q_color)
+        else:
+            # Flood fill: zamień połączony obszar tego samego koloru.
+            queue = deque([(x, y)])
+            visited = set()
+
+            while queue:
+                px, py = queue.popleft()
+
+                if (px, py) in visited:
+                    continue
+
+                visited.add((px, py))
+
+                if not (0 <= px < image.width() and 0 <= py < image.height()):
+                    continue
+
+                if image.pixelColor(px, py) != background_color:
+                    continue
+
+                image.setPixelColor(px, py, q_color)
+
+                queue.append((px + 1, py))
+                queue.append((px - 1, py))
+                queue.append((px, py + 1))
+                queue.append((px, py - 1))
+
+        painter.drawImage(0, 0, image)

@@ -62,6 +62,9 @@ class View(QtWidgets.QMainWindow, Ui_MainWindow):
         self.drawPanel.rectangleDrawButton.clicked.connect(
             lambda: presenter.set_tool(Tools.RECTANGLE)
         )
+        self.fillButton.clicked.connect(
+            lambda: presenter.set_tool(Tools.FILL)
+        )
 
         # PLIK
         self.actionSave.triggered.connect(lambda: self.save_file())

@@ -1,8 +1,11 @@
+from PyQt6.QtGui import QImage
+
 from model.point import Point
 from model.shape import Shape
 
 class CanvasModel:
     def __init__(self):
+        self.background: QImage | None = None
         self.shapes = []
 
     def add_shape(self, shape : Shape):

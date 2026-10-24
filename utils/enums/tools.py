@@ -12,3 +12,4 @@ class Tools(Enum):
     SELECT = "SELECT"
     MOVE = "MOVE"
     SCALE = "SCALE"
+    FILL = "FILL"

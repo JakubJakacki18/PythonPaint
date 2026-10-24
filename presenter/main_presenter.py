@@ -72,6 +72,11 @@ class Presenter:
             self.view.refresh()
             return
         match self.tool:
+            case Tools.FILL:
+                # color_fill_model = self.view.get_color_fill_model()
+
+                pass
+
             case Tools.MOVE | Tools.SCALE:
                 self.model.clear_selection()
                 shape = self.model.shape_at(clicked_point)
@@ -291,3 +296,4 @@ class Presenter:
         self.view.refresh()
 
     def fill(self):
+        pass
