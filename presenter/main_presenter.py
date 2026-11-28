@@ -156,9 +156,8 @@ class Presenter:
             self.current_pen.color,
             is_global=is_global,
             tolerance=tolerance,
-            max_pixels=max_pixels if max_pixels > 0 else None,
+            max_pixels=max_pixels,
         )
-        self.view.refresh()
 
     def save_canvas(self, filename: str):
         self.view.save_pixmap(filename)

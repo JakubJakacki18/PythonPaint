@@ -42,7 +42,7 @@ class CanvasModel:
         *,
         is_global: bool = False,
         tolerance: int = 0,
-        max_pixels: int | None = None,
+        max_pixels: int,
     ) -> None:
         if self.background is None:
             return
