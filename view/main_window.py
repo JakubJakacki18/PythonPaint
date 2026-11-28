@@ -26,6 +26,7 @@ class View(QtWidgets.QMainWindow, Ui_MainWindow):
             self.actionBinarization,
             self.actionHistogram,
             self.actionMorph,
+            self.actionSkeletonization,
             self.actionColorArea,
         )
 
@@ -63,9 +64,7 @@ class View(QtWidgets.QMainWindow, Ui_MainWindow):
         self.drawPanel.rectangleDrawButton.clicked.connect(
             lambda: presenter.set_tool(Tools.RECTANGLE)
         )
-        self.fillButton.clicked.connect(
-            lambda: presenter.set_tool(Tools.FILL)
-        )
+        self.fillButton.clicked.connect(lambda: presenter.set_tool(Tools.FILL))
 
         # PLIK
         self.actionSave.triggered.connect(lambda: self.save_file())
@@ -81,6 +80,7 @@ class View(QtWidgets.QMainWindow, Ui_MainWindow):
         )
         self.actionBinarization.triggered.connect(presenter.binarize_image)
         self.actionMorph.triggered.connect(presenter.morph_image)
+        self.actionSkeletonization.triggered.connect(presenter.skeletonize_image)
 
         # ZAAWANSOWANE RYSOWANIE
         self.actionDrawBezierCurve.triggered.connect(presenter.draw_bezier_curve)
