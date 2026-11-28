@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MinutiaeDialog</class>
+ <widget class="QDialog" name="MinutiaeDialog">
+  <property name="windowModality">
+   <enum>Qt::ApplicationModal</enum>
+  </property>
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>760</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Ekstrakcja minucji (Crossing Number)</string>
+  </property>
+  <property name="sizeGripEnabled">
+   <bool>true</bool>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QFrame" name="imagesFrame">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+       <horstretch>0</horstretch>
+       <verstretch>1</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <layout class="QHBoxLayout" name="imagesLayout">
+      <item>
+       <widget class="QGroupBox" name="firstGroupBox">
+        <property name="title">
+         <string>Odcisk 1</string>
+        </property>
+        <layout class="QVBoxLayout" name="firstLayout" stretch="1,0">
+         <item>
+          <widget class="QLabel" name="firstImageLabel">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="text">
+            <string>Brak obrazu</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="firstButtonsLayout">
+           <item>
+            <widget class="QPushButton" name="firstLoadButton">
+             <property name="text">
+              <string>Wczytaj obraz...</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="firstNameLabel">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="secondGroupBox">
+        <property name="title">
+         <string>Odcisk 2</string>
+        </property>
+        <layout class="QVBoxLayout" name="secondLayout" stretch="1,0">
+         <item>
+          <widget class="QLabel" name="secondImageLabel">
+           <property name="sizePolicy">
+            <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+             <horstretch>0</horstretch>
+             <verstretch>0</verstretch>
+            </sizepolicy>
+           </property>
+           <property name="text">
+            <string>Brak obrazu</string>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignCenter</set>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QHBoxLayout" name="secondButtonsLayout">
+           <item>
+            <widget class="QPushButton" name="secondLoadButton">
+             <property name="text">
+              <string>Wczytaj obraz...</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="secondNameLabel">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="bottomFrame">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <layout class="QHBoxLayout" name="bottomLayout">
+      <item>
+       <widget class="QGroupBox" name="parametersGroupBox">
+        <property name="title">
+         <string>Parametry</string>
+        </property>
+        <layout class="QFormLayout" name="parametersLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="binarizationLabel">
+           <property name="text">
+            <string>Binaryzacja:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QComboBox" name="binarizationComboBox">
+           <item>
+            <property name="text">
+             <string>Otsu (globalna)</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Sauvola (lokalna)</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="polarityLabel">
+           <property name="text">
+            <string>Linie papilarne:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QComboBox" name="polarityComboBox">
+           <item>
+            <property name="text">
+             <string>Wykryj automatycznie</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Ciemne na jasnym tle</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Jasne na ciemnym tle</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="spurLengthLabel">
+           <property name="text">
+            <string>Maks. długość odgałęzienia [px]:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QSpinBox" name="spurLengthSpinBox">
+           <property name="maximum">
+            <number>50</number>
+           </property>
+           <property name="value">
+            <number>8</number>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="minDistanceLabel">
+           <property name="text">
+            <string>Min. odległość minucji [px]:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QSpinBox" name="minDistanceSpinBox">
+           <property name="maximum">
+            <number>50</number>
+           </property>
+           <property name="value">
+            <number>8</number>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="borderMarginLabel">
+           <property name="text">
+            <string>Margines od krawędzi odcisku [px]:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QSpinBox" name="borderMarginSpinBox">
+           <property name="maximum">
+            <number>100</number>
+           </property>
+           <property name="value">
+            <number>10</number>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="0" colspan="2">
+          <widget class="QCheckBox" name="showSkeletonCheckBox">
+           <property name="text">
+            <string>Pokaż szkielet zamiast oryginału</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="countsGroupBox">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="title">
+         <string>Liczba wykrytych minucji</string>
+        </property>
+        <layout class="QVBoxLayout" name="countsLayout">
+         <item>
+          <widget class="QTableWidget" name="countsTable">
+           <property name="editTriggers">
+            <set>QAbstractItemView::NoEditTriggers</set>
+           </property>
+           <property name="selectionMode">
+            <enum>QAbstractItemView::NoSelection</enum>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="standardButtons">
+      <set>QDialogButtonBox::Close</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>buttonBox</sender>
+   <signal>rejected()</signal>
+   <receiver>MinutiaeDialog</receiver>
+   <slot>reject()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>549</x>
+     <y>740</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>549</x>
+     <y>379</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

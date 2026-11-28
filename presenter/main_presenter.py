@@ -20,6 +20,7 @@ from view.bezier_curve_dialog import BezierCurveDialog
 from view.binary_dialog import BinaryDialog
 from view.filter_dialog import FilterDialog
 from view.histogram_dialog import HistogramDialog
+from view.minutiae_dialog import MinutiaeDialog
 from view.morph_dialog import MorphDialog
 from view.pixel_analysis_dialog import PixelAnalysisDialog
 from view.polygon_canvas_widget import PolygonCanvasWidget
@@ -36,6 +37,7 @@ from model.point import Point
 from utils.enums.tools import Tools
 from .filter_dialog_presenter import FilterDialogPresenter
 from .histogram_dialog_presenter import HistogramDialogPresenter
+from .minutiae_dialog_presenter import MinutiaeDialogPresenter
 from .morph_dialog_presenter import MorphDialogPresenter
 from .pixel_analysis_presenter import PixelAnalysisPresenter
 from .rgb_transformation_dialog_presenter import RgbTransformationDialogPresenter
@@ -250,6 +252,12 @@ class Presenter:
         pixel_analysis_presenter.view = dialog
         if dialog.exec() == QDialog.DialogCode.Accepted:
             pass
+
+    def minutiae_image(self):
+        minutiae_presenter = MinutiaeDialogPresenter(self.selected_shape, None)
+        dialog = MinutiaeDialog(minutiae_presenter)
+        minutiae_presenter.view = dialog
+        dialog.exec()
 
     def draw_polygon(self):
         self.draw_advanced_shape(PolygonCanvasWidget)
