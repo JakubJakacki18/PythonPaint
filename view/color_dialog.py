@@ -1,8 +1,6 @@
 from PyQt6.QtGui import QColor
 from PyQt6.QtWidgets import QDialog
 from view.pyqt_generated.color_window_ui import Ui_ColorWindow
-from view.cone_gl_widget import ConeGlWidget
-from view.cube_gl_widget import CubeGlWidget
 
 
 class ColorDialog(QDialog, Ui_ColorWindow):
@@ -26,6 +24,13 @@ class ColorDialog(QDialog, Ui_ColorWindow):
         self.cmykBlackSpinBox.valueChanged.connect(self.update_from_cmyk)
         self.cubeOpenGlWidget.colorPicked.connect(self.presenter.on_color_picked_float)
         self.coneOpenGlWidget.colorPicked.connect(self.presenter.on_color_picked_float)
+
+    def shutdown_gl(self):
+        for widget in (self.cubeOpenGlWidget, self.coneOpenGlWidget):
+            if widget is None:
+                continue
+            widget.makeCurrent()
+            widget.doneCurrent()
 
 
 

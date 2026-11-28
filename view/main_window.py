@@ -4,6 +4,7 @@ import numpy as np
 from PyQt6 import QtWidgets, QtGui, uic
 from PyQt6.QtGui import QImage
 
+from model.colorfill import ColorFill
 from utils.enums.tools import Tools
 from view.pyqt_generated.main_window_ui import Ui_MainWindow
 
@@ -199,4 +200,11 @@ class View(QtWidgets.QMainWindow, Ui_MainWindow):
             action_button.setEnabled(is_enabled)
 
     def toggle_fill_button(self):
-        self.colorOptionsWidget.setEnabled(not self.colorOptionsWidget.isEnabled())
+        self.colorOptionsWidget.setEnabled(True)
+
+    def get_color_fill_model(self) -> tuple[int, int, bool]:
+        return (
+            self.colorFillTolerationValueSpinBox.value(),
+            self.colorFillPixelCountSpinBox.value(),
+            self.colorFillGlobalCheckBox.isChecked(),
+        )

@@ -175,7 +175,7 @@
          </property>
          <layout class="QHBoxLayout" name="horizontalLayout_5">
           <item>
-           <widget class="QCheckBox" name="checkBox">
+           <widget class="QCheckBox" name="colorFillGlobalCheckBox">
             <property name="text">
              <string>Globalny</string>
             </property>

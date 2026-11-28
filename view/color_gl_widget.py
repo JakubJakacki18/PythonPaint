@@ -1,5 +1,5 @@
 from PyQt6.QtCore import QPoint, pyqtSignal, Qt
-from PyQt6.QtGui import QColor
+from PyQt6.QtGui import QColor, QSurfaceFormat
 from PyQt6.QtOpenGLWidgets import QOpenGLWidget
 from OpenGL.GL import *
 
@@ -12,10 +12,20 @@ class ColorGlWidget(QOpenGLWidget):
         self.rot_x = 30.0
         self.rot_y = 30.0
         self.last_pos = QPoint()
+        fmt = QSurfaceFormat()
+        fmt.setDepthBufferSize(24)
+        fmt.setVersion(2, 1)
+        fmt.setProfile(QSurfaceFormat.OpenGLContextProfile.CompatibilityProfile)
+        self.setFormat(fmt)
 
     def initializeGL(self):
         glEnable(GL_DEPTH_TEST)
         glClearColor(0.3, 0.3, 0.3, 1.0)
+
+    def hideEvent(self, event):
+        if self.isValid():
+            self.doneCurrent()
+        super().hideEvent(event)
 
     def resizeGL(self, w, h):
         glViewport(0, 0, w, h)

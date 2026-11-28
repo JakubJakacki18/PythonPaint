@@ -73,10 +73,7 @@ class Presenter:
             return
         match self.tool:
             case Tools.FILL:
-                # color_fill_model = self.view.get_color_fill_model()
-
-                pass
-
+                self._fill_background(clicked_point)
             case Tools.MOVE | Tools.SCALE:
                 self.model.clear_selection()
                 shape = self.model.shape_at(clicked_point)
@@ -146,11 +143,35 @@ class Presenter:
     def get_shapes(self):
         return self.model.shapes
 
+    def ensure_background(self, width: int, height: int):
+        return self.model.ensure_background(width, height)
+
+    def _fill_background(self, clicked_point: Point):
+        canvas = self.view.canvasPlaceholder
+        self.model.ensure_background(canvas.width(), canvas.height())
+        tolerance, max_pixels, is_global = self.view.get_color_fill_model()
+        self.model.fill_background(
+            int(clicked_point.x),
+            int(clicked_point.y),
+            self.current_pen.color,
+            is_global=is_global,
+            tolerance=tolerance,
+            max_pixels=max_pixels if max_pixels > 0 else None,
+        )
+        self.view.refresh()
+
     def save_canvas(self, filename: str):
         self.view.save_pixmap(filename)
 
     def close(self):
-        pass
+        # Wcześniej pass — proces żył, a 2. Run z PyCharma padał na QRhiGles2.
+        from PyQt6.QtWidgets import QApplication
+
+        if self.view is not None:
+            self.view.close()
+        qapp = QApplication.instance()
+        if qapp is not None:
+            qapp.quit()
 
     def open(self):
         pass
@@ -159,13 +180,17 @@ class Presenter:
         dialog_presenter = ColorPickerDialogPresenter(
             ColorModel(*self.current_pen.color), None
         )
-        dialog = ColorDialog(dialog_presenter)
+        dialog = ColorDialog(dialog_presenter, parent=self.view)
         dialog_presenter.view = dialog
         dialog.update_from_rgb()
-        if dialog.exec() == QDialog.DialogCode.Accepted:
-            color = dialog_presenter.model
-            self.current_pen = Pen((color.r, color.g, color.b), self.width)
-            self.view.set_color_button(color.r, color.g, color.b)
+        try:
+            if dialog.exec() == QDialog.DialogCode.Accepted:
+                color = dialog_presenter.model
+                self.current_pen = Pen((color.r, color.g, color.b), self.width)
+                self.view.set_color_button(color.r, color.g, color.b)
+        finally:
+            dialog.shutdown_gl()
+            dialog.deleteLater()
 
     def filter_image(self):
         filter_presenter = FilterDialogPresenter(self.selected_shape, None)
@@ -294,6 +319,3 @@ class Presenter:
         image = Image(self.current_pen, Point(0, 0), None, image)
         self.model.add_shape(image)
         self.view.refresh()
-
-    def fill(self):
-        pass
