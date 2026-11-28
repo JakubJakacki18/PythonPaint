@@ -255,6 +255,7 @@
     </property>
     <addaction name="actionHistogram"/>
     <addaction name="actionColorArea"/>
+    <addaction name="actionMinutiae"/>
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuEdit"/>
@@ -340,6 +341,11 @@
   <action name="actionColorArea">
    <property name="text">
     <string>Pokrycie kolorem</string>
+   </property>
+  </action>
+  <action name="actionMinutiae">
+   <property name="text">
+    <string>Minucje odcisku palca</string>
    </property>
   </action>
  </widget>

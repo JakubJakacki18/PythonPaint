@@ -92,6 +92,7 @@ class View(QtWidgets.QMainWindow, Ui_MainWindow):
         # ANALIZUJ
         self.actionHistogram.triggered.connect(presenter.histogram_image)
         self.actionColorArea.triggered.connect(presenter.pixel_analysis_image)
+        self.actionMinutiae.triggered.connect(presenter.minutiae_image)
 
     def refresh(self):
         self.canvasPlaceholder.update()

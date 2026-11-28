@@ -163,6 +163,8 @@ class Ui_MainWindow(object):
         self.actionDrawPolygon.setObjectName("actionDrawPolygon")
         self.actionColorArea = QtGui.QAction(parent=MainWindow)
         self.actionColorArea.setObjectName("actionColorArea")
+        self.actionMinutiae = QtGui.QAction(parent=MainWindow)
+        self.actionMinutiae.setObjectName("actionMinutiae")
         self.menuFile.addAction(self.actionOpen)
         self.menuFile.addAction(self.actionImport)
         self.menuFile.addAction(self.actionExport)
@@ -177,6 +179,7 @@ class Ui_MainWindow(object):
         self.menuAdvancedDraw.addAction(self.actionDrawBezierCurve)
         self.menuAnalysis.addAction(self.actionHistogram)
         self.menuAnalysis.addAction(self.actionColorArea)
+        self.menuAnalysis.addAction(self.actionMinutiae)
         self.menubar.addAction(self.menuFile.menuAction())
         self.menubar.addAction(self.menuEdit.menuAction())
         self.menubar.addAction(self.menuAdvancedDraw.menuAction())
@@ -215,4 +218,5 @@ class Ui_MainWindow(object):
         self.actionDrawBezierCurve.setText(_translate("MainWindow", "Krzywa Bezier"))
         self.actionDrawPolygon.setText(_translate("MainWindow", "Wielokąty"))
         self.actionColorArea.setText(_translate("MainWindow", "Pokrycie kolorem"))
+        self.actionMinutiae.setText(_translate("MainWindow", "Minucje odcisku palca"))
 from view.canvas_widget import CanvasWidget
