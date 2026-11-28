@@ -241,6 +241,7 @@
     <addaction name="actionFilters"/>
     <addaction name="actionBinarization"/>
     <addaction name="actionMorph"/>
+    <addaction name="actionSkeletonization"/>
    </widget>
    <widget class="QMenu" name="menuAdvancedDraw">
     <property name="title">
@@ -325,6 +326,11 @@
   <action name="actionMorph">
    <property name="text">
     <string>Operacje morfologiczne</string>
+   </property>
+  </action>
+  <action name="actionSkeletonization">
+   <property name="text">
+    <string>Szkieletyzacja</string>
    </property>
   </action>
   <action name="actionDrawBezierCurve">

@@ -24,6 +24,7 @@ from view.morph_dialog import MorphDialog
 from view.pixel_analysis_dialog import PixelAnalysisDialog
 from view.polygon_canvas_widget import PolygonCanvasWidget
 from view.rgb_transformation_dialog import RgbTransformationDialog
+from view.skeleton_dialog import SkeletonDialog
 from .bezier_curve_dialog_presenter import BezierCurveDialogPresenter
 from .binarization_dialog_presenter import BinarizationDialogPresenter
 from .color_picker_dialog_presenter import ColorPickerDialogPresenter
@@ -38,6 +39,7 @@ from .histogram_dialog_presenter import HistogramDialogPresenter
 from .morph_dialog_presenter import MorphDialogPresenter
 from .pixel_analysis_presenter import PixelAnalysisPresenter
 from .rgb_transformation_dialog_presenter import RgbTransformationDialogPresenter
+from .skeleton_dialog_presenter import SkeletonDialogPresenter
 
 
 class Presenter:
@@ -231,6 +233,14 @@ class Presenter:
         dialog = MorphDialog(morph_presenter)
         morph_presenter.view = dialog
         morph_presenter.init_images()
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            pass
+
+    def skeletonize_image(self):
+        skeleton_presenter = SkeletonDialogPresenter(self.selected_shape, None)
+        dialog = SkeletonDialog(skeleton_presenter)
+        skeleton_presenter.view = dialog
+        skeleton_presenter.init_images()
         if dialog.exec() == QDialog.DialogCode.Accepted:
             pass
 
