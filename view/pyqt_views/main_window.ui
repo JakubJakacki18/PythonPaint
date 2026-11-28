@@ -164,6 +164,9 @@
        </item>
        <item>
         <widget class="QWidget" name="colorOptionsWidget" native="true">
+         <property name="enabled">
+          <bool>false</bool>
+         </property>
          <property name="sizePolicy">
           <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
            <horstretch>0</horstretch>
@@ -172,6 +175,13 @@
          </property>
          <layout class="QHBoxLayout" name="horizontalLayout_5">
           <item>
+           <widget class="QCheckBox" name="colorFillGlobalCheckBox">
+            <property name="text">
+             <string>Globalny</string>
+            </property>
+           </widget>
+          </item>
+          <item>
            <widget class="QLabel" name="colorFillTolerationValueLabel">
             <property name="text">
              <string>Tolerancja:</string>
@@ -179,7 +189,11 @@
            </widget>
           </item>
           <item>
-           <widget class="QSpinBox" name="colorFillTolerationValueSpinBox"/>
+           <widget class="QSpinBox" name="colorFillTolerationValueSpinBox">
+            <property name="enabled">
+             <bool>false</bool>
+            </property>
+           </widget>
           </item>
           <item>
            <widget class="QLabel" name="colorFillPixelCountLabel">

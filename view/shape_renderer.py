@@ -1,4 +1,4 @@
-from PyQt6.QtCore import Qt, QPointF, QRectF, QPoint
+from PyQt6.QtCore import Qt, QPointF, QPoint
 from PyQt6.QtGui import QPen, QColor, QPainter, QPolygonF, QPainterPath, QFont
 
 from model.ellipse import Ellipse
